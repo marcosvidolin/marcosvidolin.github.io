@@ -8,32 +8,32 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>
-      Base64 Decoder &amp; Encoder for Kubernetes Secrets (YAML) | Base64 Web Toolkit
+      Base64 Encoder &amp; Decoder | Free Online Tool | Base64 Web Toolkit
     </title>
     <meta
       name="description"
-      content="Free online Base64 encoder and decoder for Kubernetes Secrets and YAML. Paste your k8s Secret data, decode values safely in the browser, and generate Base64 for new secrets."
+      content="Free online Base64 encoder and decoder. Encode and decode text, YAML, JSON, and any content safely in your browser. 100% client-side, no data sent to servers."
     />
     <meta
       name="keywords"
-      content="base64, base64 decode, base64 encode, kubernetes secret, k8s secret, yaml, kubernetes, devops, encode secret, decode secret"
+      content="base64, base64 decode, base64 encode, encode decode, text encoder, text decoder, yaml, json, online tool, web tool"
     />
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
-    <link rel="canonical" href="https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/" />
+    <link rel="canonical" href="https://marcosvidolin.github.io/marcosvidolin.github.io/" />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Base64 Decoder &amp; Encoder for Kubernetes Secrets (YAML)"
+      content="Base64 Encoder &amp; Decoder | Free Online Tool"
     />
     <meta
       property="og:description"
-      content="Paste Kubernetes Secret YAML, decode Base64 data values locally in your browser, and generate new Base64 secrets quickly."
+      content="Encode and decode Base64 text, YAML, JSON, and any content safely in your browser. 100% client-side, no data sent to servers."
     />
     <meta
       property="og:url"
-      content="https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/"
+      content="https://marcosvidolin.github.io/marcosvidolin.github.io/"
     />
     <meta property="og:site_name" content="Base64 Web Toolkit" />
 
@@ -41,11 +41,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Base64 Decoder &amp; Encoder for Kubernetes Secrets (YAML)"
+      content="Base64 Encoder &amp; Decoder | Free Online Tool"
     />
     <meta
       name="twitter:description"
-      content="Free Base64 tool focused on Kubernetes Secrets &amp; YAML. 100% client-side, safe for sensitive data."
+      content="Encode and decode Base64 text, YAML, JSON, and any content. 100% client-side, safe for sensitive data."
     />
 
     <!-- Structured data -->
@@ -54,13 +54,13 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Base64 Web Toolkit",
-        "url": "https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/",
+        "url": "https://marcosvidolin.github.io/marcosvidolin.github.io/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
-        "description": "Free, client-side Base64 encoder and decoder optimized for Kubernetes Secret YAML. Decode k8s secret data values and generate new Base64 strings safely in your browser.",
+        "description": "Free, client-side Base64 encoder and decoder. Encode and decode text, YAML, JSON, and any content safely in your browser.",
         "author": {
           "@type": "Person",
-          "name": "YOUR_NAME_OR_HANDLE"
+          "name": "marcosvidolin"
         }
       }
     </script>
@@ -72,8 +72,8 @@
         <div class="brand">
           <div class="brand-icon">b64</div>
           <div class="brand-text">
-            <h1>Base64 Decoder &amp; Encoder for Kubernetes Secrets (YAML)</h1>
-            <p>Quickly encode / decode YAML, k8s secrets, and any text.</p>
+            <h1>Base64 Encoder &amp; Decoder</h1>
+            <p>Quickly encode and decode text, YAML, JSON, and any content.</p>
           </div>
         </div>
         <nav class="header-actions">
@@ -83,7 +83,7 @@
           <a
             id="githubLink"
             class="ghost-btn"
-            href="https://github.com/"
+            href="https://github.com/marcosvidolin/marcosvidolin.github.io"
             target="_blank"
             rel="noreferrer"
           >
@@ -93,29 +93,18 @@
       </header>
 
       <main class="main">
-        <section class="panel panel-input">
+        <section class="panel panel-main">
           <header class="panel-header">
             <div class="panel-title">
-              <h2>Input</h2>
+              <h2>Base64 Encoder & Decoder</h2>
               <p>
-                Paste YAML, JSON, k8s secrets, or any text you want to
-                transform.
+                Paste text, YAML, JSON, or any content. Click Encode or Decode to transform.
               </p>
             </div>
             <div class="panel-controls">
-              <div class="select-wrapper">
-                <label for="modeSelect">Mode</label>
-                <select id="modeSelect">
-                  <option value="encode">Encode to Base64</option>
-                  <option value="decode">Decode from Base64</option>
-                </select>
-              </div>
-              <div class="select-wrapper">
-                <label for="charsetSelect">Charset</label>
-                <select id="charsetSelect">
-                  <option value="utf-8">UTF-8 (default)</option>
-                </select>
-              </div>
+              <span id="statusBadge" class="status-badge status-idle"
+                >Idle</span
+              >
             </div>
           </header>
 
@@ -126,41 +115,28 @@
               placeholder="Paste your content here...
 
 Examples:
-- Kubernetes secret YAML
+- Text strings
+- YAML files
 - JSON payloads
-- Arbitrary text or code"
+- Code snippets
+- Any content you want to encode or decode"
             ></textarea>
           </div>
 
-          <footer class="panel-footer">
-            <div class="panel-footer-left">
-              <button id="swapBtn" class="ghost-btn" type="button">
-                Swap input/output
-              </button>
-            </div>
-            <div class="panel-footer-right">
-              <button id="clearBtn" class="ghost-btn" type="button">
-                Clear
-              </button>
-              <button id="processBtn" class="primary-btn" type="button">
-                Run
-              </button>
-            </div>
-          </footer>
-        </section>
-
-        <section class="panel panel-output">
-          <header class="panel-header">
-            <div class="panel-title">
-              <h2>Output</h2>
-              <p>Result of your Base64 transformation.</p>
-            </div>
-            <div class="panel-controls">
-              <span id="statusBadge" class="status-badge status-idle"
-                >Idle</span
-              >
-            </div>
-          </header>
+          <div class="action-buttons">
+            <button id="encodeBtn" class="primary-btn" type="button">
+              Encode to Base64
+            </button>
+            <button id="decodeBtn" class="primary-btn" type="button">
+              Decode from Base64
+            </button>
+            <button id="swapBtn" class="ghost-btn" type="button">
+              Swap
+            </button>
+            <button id="clearBtn" class="ghost-btn" type="button">
+              Clear
+            </button>
+          </div>
 
           <div class="textarea-wrapper">
             <textarea
@@ -189,25 +165,25 @@ Examples:
         <section class="panel panel-help">
           <header class="panel-header">
             <div class="panel-title">
-              <h2>Tips for Kubernetes secrets</h2>
-              <p>Common patterns for encoding / decoding k8s secret values.</p>
+              <h2>How to use</h2>
+              <p>Simple steps to encode or decode your content.</p>
             </div>
           </header>
           <div class="help-grid">
             <div class="help-card">
-              <h3>Encode plain text value</h3>
+              <h3>Encode to Base64</h3>
               <ol>
-                <li>Enter the raw value in the input box.</li>
-                <li>Select <strong>Encode to Base64</strong>.</li>
-                <li>Paste the result into your secret YAML under `data`.</li>
+                <li>Paste your text or content in the input box.</li>
+                <li>Click <strong>Encode to Base64</strong>.</li>
+                <li>Copy the encoded result from the output box.</li>
               </ol>
             </div>
             <div class="help-card">
-              <h3>Decode a secret field</h3>
+              <h3>Decode from Base64</h3>
               <ol>
-                <li>Copy the Base64 value from your YAML.</li>
-                <li>Select <strong>Decode from Base64</strong>.</li>
-                <li>Paste it into the input to reveal the plain value.</li>
+                <li>Paste your Base64 string in the input box.</li>
+                <li>Click <strong>Decode from Base64</strong>.</li>
+                <li>View the decoded content in the output box.</li>
               </ol>
             </div>
             <div class="help-card">
@@ -224,11 +200,10 @@ Examples:
       <footer class="footer">
         <span>Base64 Web Toolkit</span>
         <span class="dot">•</span>
-        <span>Client-side only · Safe for secrets (on trusted devices)</span>
+        <span>Client-side only · Safe for sensitive data (on trusted devices)</span>
       </footer>
     </div>
 
     <script src="./app.js"></script>
   </body>
 </html>
-

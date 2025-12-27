@@ -3,9 +3,8 @@
 
   const inputText = $("inputText");
   const outputText = $("outputText");
-  const modeSelect = $("modeSelect");
-  const charsetSelect = $("charsetSelect");
-  const processBtn = $("processBtn");
+  const encodeBtn = $("encodeBtn");
+  const decodeBtn = $("decodeBtn");
   const clearBtn = $("clearBtn");
   const copyOutputBtn = $("copyOutputBtn");
   const swapBtn = $("swapBtn");
@@ -103,9 +102,27 @@
     }
   }
 
-  function process() {
+  function encode() {
     const input = inputText.value;
-    const mode = modeSelect.value;
+    if (!input) {
+      outputText.value = "";
+      setStatus("idle", "Idle · No input");
+      return;
+    }
+
+    try {
+      const result = toBase64(input);
+      outputText.value = result;
+      setStatus("success", "Encoded successfully");
+    } catch (err) {
+      console.error(err);
+      setStatus("error", err.message || "Something went wrong");
+      outputText.value = "";
+    }
+  }
+
+  function decode() {
+    const input = inputText.value;
     if (!input) {
       outputText.value = "";
       setStatus("idle", "Idle · No input");
@@ -114,17 +131,12 @@
 
     try {
       let result;
-      if (mode === "encode") {
-        result = toBase64(input);
-        setStatus("success", "Encoded successfully");
+      if (isProbablyK8sSecretYaml(input)) {
+        result = decodeK8sSecretYaml(input);
+        setStatus("success", "Decoded YAML data values");
       } else {
-        if (isProbablyK8sSecretYaml(input)) {
-          result = decodeK8sSecretYaml(input);
-          setStatus("success", "Decoded k8s Secret data values");
-        } else {
-          result = fromBase64(input);
-          setStatus("success", "Decoded successfully");
-        }
+        result = fromBase64(input);
+        setStatus("success", "Decoded successfully");
       }
       outputText.value = result;
     } catch (err) {
@@ -170,9 +182,8 @@
 
   function initTheme() {
     const stored = window.localStorage.getItem("b64web-theme");
-    const prefersDark = window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = stored || (prefersDark ? "dark" : "light");
+    // Default to dark theme
+    const theme = stored || "dark";
     document.documentElement.dataset.theme = theme;
     themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
   }
@@ -185,7 +196,8 @@
     themeToggle.textContent = next === "dark" ? "Light mode" : "Dark mode";
   }
 
-  processBtn.addEventListener("click", process);
+  encodeBtn.addEventListener("click", encode);
+  decodeBtn.addEventListener("click", decode);
   clearBtn.addEventListener("click", clearAll);
   copyOutputBtn.addEventListener("click", copyOutput);
   swapBtn.addEventListener("click", swapIO);
@@ -193,16 +205,47 @@
   themeToggle.addEventListener("click", toggleTheme);
 
   inputText.addEventListener("keydown", (ev) => {
-    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "enter") {
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "e") {
       ev.preventDefault();
-      process();
+      encode();
+    } else if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "d") {
+      ev.preventDefault();
+      decode();
     }
   });
 
+  // Load content from URL parameters
+  function loadFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Try 'input' parameter first (direct text, URL encoded)
+    const inputParam = urlParams.get("input");
+    if (inputParam) {
+      try {
+        inputText.value = decodeURIComponent(inputParam);
+        setStatus("success", "Loaded from URL");
+        return;
+      } catch (e) {
+        console.warn("Failed to decode input parameter:", e);
+      }
+    }
+    
+    // Try 'data' parameter (base64 encoded, for larger content)
+    const dataParam = urlParams.get("data");
+    if (dataParam) {
+      try {
+        const decoded = atob(dataParam.replace(/-/g, "+").replace(/_/g, "/"));
+        inputText.value = decoded;
+        setStatus("success", "Loaded from URL");
+        return;
+      } catch (e) {
+        console.warn("Failed to decode data parameter:", e);
+      }
+    }
+  }
+
   applyWrap();
   initTheme();
+  loadFromURL();
   setStatus("idle", "Idle");
 })();
-
-
-
